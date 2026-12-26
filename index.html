@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="2026 WRAPPED —— 我和 Claude 的这一年：238 天、185 条记忆、2,030 个问题、41.8 亿 tokens 的年度特刊。">
+<meta property="og:title" content="2026 WRAPPED · 我和 Claude 的这一年">
+<meta property="og:description" content="238 天、185 条记忆、2,030 个问题、41.8 亿 tokens 的年度特刊。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ece1c8">
+<title>2026 WRAPPED · 我和 Claude 的这一年</title>
+<style>
+  :root{
+    --paper:#ece1c8;
+    --paper-hi:#f4ecdb;
+    --paper-lo:#e0d2b1;
+    --ink:#1b1814;
+    --ink-soft:#51483a;
+    --ink-faint:#837663;
+    --rule:rgba(27,24,20,.32);
+    --rule-hard:rgba(27,24,20,.72);
+    --red:#b2301c;
+    --ochre:#9c741d;
+    --serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif SC","Noto Serif CJK SC",SimSun,"宋体",Georgia,serif;
+    --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+    --latin:Georgia,"Times New Roman",Times,serif;
+    --pad:clamp(18px,4.5vw,56px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;background:var(--paper)}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    position:relative;
+  }
+  /* ---- paper grain + vignette ---- */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:40;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity:.16;mix-blend-mode:multiply;
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:39;pointer-events:none;
+    background:radial-gradient(120% 90% at 50% 45%,transparent 58%,rgba(64,44,20,.16) 100%);
+  }
+  /* ---- deck ---- */
+  #deck{position:fixed;inset:0;z-index:1}
+  .slide{
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;visibility:hidden;
+    transform:translateY(3.5%) scale(.985);
+    transition:opacity .5s ease,transform .6s cubic-bezier(.22,.8,.22,1),visibility 0s linear .6s;
+    background:var(--paper);
+  }
+  .slide.up{transform:translateY(-3.5%) scale(.985)}
+  .slide.active{
+    opacity:1;visibility:visible;z-index:2;
+    transform:translateY(0) scale(1);
+    transition:opacity .5s ease,transform .6s cubic-bezier(.22,.8,.22,1),visibility 0s;
+  }
+  .slide.dark{background:#18140f;color:var(--paper)}
+  .slide.dark .run{border-color:rgba(236,225,200,.28);color:rgba(236,225,200,.72)}
+  .slide.dark .num,.slide.dark .headline{color:var(--paper)}
+  .slide.dark .lede{color:rgba(236,225,200,.82)}
+  .slide.dark .tiny{color:rgba(236,225,200,.5)}
+  .slide.dark .kicker{color:#d98555}
+
+  .sheet{
+    width:min(100%,980px);height:100%;
+    padding:clamp(14px,2.6vh,28px) var(--pad) 76px;
+    display:flex;flex-direction:column;
+    position:relative;
+  }
+  .run{
+    display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    border-bottom:1px solid var(--rule);
+    padding-bottom:8px;
+    font-family:var(--latin);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--ink-soft);flex:0 0 auto;
+  }
+  .run .r-chap{font-family:var(--sans);letter-spacing:.14em;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stage{
+    flex:1 1 auto;min-height:0;
+    display:flex;flex-direction:column;justify-content:center;justify-content:safe center;gap:clamp(8px,2.2vh,22px);
+    padding:clamp(10px,2.5vh,30px) 0;overflow-y:auto;scrollbar-width:none;
+  }
+  .stage::-webkit-scrollbar{display:none}
+  .kicker{
+    font-size:clamp(11px,1.4vw,13px);letter-spacing:.32em;color:var(--red);
+    font-weight:700;text-transform:uppercase;
+  }
+  .headline{
+    font-family:var(--serif);font-weight:700;line-height:1.04;letter-spacing:.01em;
+    font-size:clamp(34px,8.2vw,92px);
+  }
+  .num{font-family:var(--latin);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .lede{font-size:clamp(16px,2.1vw,22px);line-height:1.72;color:var(--ink-soft);max-width:36em}
+  .lede b{color:var(--ink)}
+  .tiny{font-size:11px;line-height:1.6;color:var(--ink-faint);letter-spacing:.02em}
+
+  /* ---- cover ---- */
+  .cover-stage{gap:clamp(6px,1.8vh,16px)}
+  .cover-title{display:flex;flex-direction:column;line-height:.9;margin:clamp(4px,1.5vh,14px) 0}
+  .cover-title .word{font-family:var(--latin);font-weight:700;font-size:clamp(56px,12vw,150px);letter-spacing:-.03em;color:var(--ink)}
+  .cover-title .word2{font-family:var(--latin);font-weight:700;font-size:clamp(54px,13.5vw,150px);letter-spacing:.01em;color:var(--red);line-height:.86}
+  .cover-sub{font-family:var(--serif);font-weight:700;font-size:clamp(22px,3.6vw,44px);letter-spacing:.06em}
+  .cover-date{font-family:var(--latin);font-size:clamp(13px,1.8vw,18px);letter-spacing:.16em;color:var(--ink-soft)}
+  .btn-start{
+    margin-top:clamp(10px,2.4vh,26px);
+    appearance:none;background:var(--ink);color:var(--paper);border:1px solid var(--ink);
+    font-family:var(--sans);font-size:clamp(14px,1.7vw,17px);font-weight:700;letter-spacing:.18em;
+    padding:14px 30px;cursor:pointer;
+    transition:transform .15s ease,background .2s ease;
+  }
+  .btn-start:hover{background:var(--red);border-color:var(--red)}
+  .btn-start:active{transform:scale(.97)}
+  .btn-start span{display:inline-block;transition:transform .2s ease}
+  .btn-start:hover span{transform:translateX(5px)}
+  .stamp{
+    position:absolute;right:calc(var(--pad) - 4px);bottom:84px;
+    border:2.5px solid var(--red);color:var(--red);
+    font-family:var(--serif);font-weight:700;font-size:13px;letter-spacing:.18em;line-height:1.35;
+    padding:7px 10px;text-align:center;transform:rotate(-7deg);border-radius:3px;
+    opacity:.85;pointer-events:none;
+  }
+
+  /* ---- generic stat grids ---- */
+  .stats2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2vh,20px) clamp(16px,4vw,44px)}
+  .stat{display:flex;flex-direction:column;border-top:2px solid var(--ink);padding-top:8px}
+  .stat .num{font-size:clamp(46px,8.4vw,96px);line-height:1}
+  .stat .unit{font-size:clamp(15px,2vw,20px);font-weight:700;margin-left:6px}
+  .stat small{font-size:12px;color:var(--ink-faint);margin-top:4px;letter-spacing:.04em}
+  .stat .line{display:flex;align-items:baseline;flex-wrap:wrap}
+
+  .stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2vw,26px)}
+  .stats3>div{border-top:2px solid var(--ink);padding-top:8px;display:flex;flex-direction:column}
+  .stats3 b{font-family:var(--latin);font-size:clamp(40px,7vw,76px);line-height:1}
+  .stats3 span{font-size:12px;color:var(--ink-soft);margin-top:4px}
+
+  .quote{
+    font-family:var(--serif);font-weight:700;font-size:clamp(17px,2.4vw,26px);letter-spacing:.04em;
+    border-left:4px solid var(--red);padding-left:14px;line-height:1.5;
+  }
+  .ticks{list-style:none;display:flex;flex-direction:column;gap:6px}
+  .ticks li{position:relative;padding-left:1.5em;font-size:clamp(14px,1.9vw,18px);color:var(--ink-soft);line-height:1.55}
+  .ticks li::before{content:"●";position:absolute;left:0;top:.08em;color:var(--red);font-size:.68em}
+
+  /* ---- word bars ---- */
+  .wordbars{list-style:none;display:flex;flex-direction:column;gap:clamp(4px,1vh,10px)}
+  .wordbars li{display:grid;grid-template-columns:4.6em 1fr 3.4em;align-items:center;gap:12px}
+  .wordbars .w{font-family:var(--serif);font-weight:700;font-size:clamp(18px,2.6vw,28px);letter-spacing:.06em}
+  .wordbars .bar{height:clamp(12px,1.9vh,20px);background:rgba(27,24,20,.09);position:relative;overflow:hidden}
+  .wordbars .bar i{position:absolute;inset:0;background:var(--ink);transform-origin:left center;transform:scaleX(0);transition:transform .8s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+  .wordbars li:first-child .bar i{background:var(--red)}
+  .wordbars .c{font-family:var(--latin);font-weight:700;font-size:clamp(17px,2.4vw,26px);text-align:right}
+  .slide.active .wordbars .bar i{transform:scaleX(var(--v))}
+  .sidelist{font-size:clamp(12px,1.6vw,15px);color:var(--ink-soft);letter-spacing:.06em;line-height:1.9}
+
+  /* ---- hour chart ---- */
+  .hourchart{display:flex;align-items:stretch;gap:clamp(2px,.9vw,8px);height:clamp(120px,22vh,190px)}
+  .hbcol{flex:1;display:flex;flex-direction:column;min-width:0}
+  .hbcol .track{flex:1;display:flex;align-items:flex-end}
+  .hbcol .track i{display:block;width:100%;height:var(--h);background:var(--ink);transform:scaleY(0);transform-origin:bottom center;transition:transform .7s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+  .hbcol.top .track i{background:var(--red)}
+  .slide.active .hbcol .track i{transform:scaleY(1)}
+  .hbcol em{font-style:normal;font-family:var(--latin);font-size:10px;color:var(--ink-faint);text-align:center;padding-top:4px}
+  .hbcol.top em{color:var(--red);font-weight:700}
+  .facts{display:flex;flex-direction:column;gap:4px}
+  .facts div{font-size:clamp(13px,1.8vw,16px);line-height:1.65;color:var(--ink-soft)}
+  .facts b{font-family:var(--latin);color:var(--ink);margin-right:8px;font-size:1.05em}
+
+  /* ---- month bars ---- */
+  .monthbars{display:flex;flex-direction:column;gap:10px}
+  .monthbars>div{display:grid;grid-template-columns:3.6em 1fr auto;gap:12px;align-items:center}
+  .monthbars span{font-size:13px;color:var(--ink-soft)}
+  .monthbars i{display:block;height:clamp(14px,2.2vh,22px);width:calc(var(--v) * 1%);background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform .8s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+  .monthbars b{font-family:var(--latin);font-size:clamp(15px,2.1vw,20px)}
+  .slide.active .monthbars i{transform:scaleX(1)}
+  .tools{font-size:clamp(12.5px,1.7vw,15px);color:var(--ink-soft);letter-spacing:.03em;line-height:1.8;border-top:1px solid var(--rule);padding-top:10px}
+
+  /* ---- top list ---- */
+  .toplist{list-style:none;display:flex;flex-direction:column}
+  .toplist li{display:flex;align-items:baseline;gap:clamp(10px,2vw,22px);padding:clamp(6px,1.4vh,12px) 0;border-bottom:1px solid rgba(236,225,200,.22)}
+  .toplist .rank{font-family:var(--latin);font-weight:700;font-size:clamp(30px,5vw,54px);color:#d98555;line-height:1;min-width:1.2em}
+  .toplist .item b{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(19px,2.9vw,32px);letter-spacing:.04em;line-height:1.25}
+  .toplist .item p{font-size:clamp(12px,1.6vw,15px);color:rgba(236,225,200,.66);margin-top:2px;line-height:1.5}
+
+  /* ---- chips ---- */
+  .chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+  .chips li{border:1.5px solid var(--ink);padding:6px 12px;font-size:clamp(12.5px,1.7vw,15px);font-weight:700;letter-spacing:.05em}
+  .chips li:nth-child(3n+1){background:var(--ink);color:var(--paper)}
+
+  /* ---- groups (misc universe) ---- */
+  .groups{display:flex;flex-direction:column;gap:clamp(5px,1.2vh,10px)}
+  .groups>div{display:grid;grid-template-columns:4.2em 1fr;gap:10px;align-items:baseline;border-bottom:1px dotted var(--rule);padding-bottom:clamp(4px,.9vh,8px)}
+  .groups dt{font-family:var(--serif);font-weight:700;font-size:clamp(13px,1.7vw,16px);letter-spacing:.14em;color:var(--red);white-space:nowrap}
+  .groups dd{font-size:clamp(12.5px,1.65vw,15px);line-height:1.65;color:var(--ink-soft)}
+
+  /* ---- months timeline ---- */
+  .months{list-style:none;display:flex;flex-direction:column;gap:clamp(7px,1.8vh,16px)}
+  .months li{display:grid;grid-template-columns:4.4em 1fr;gap:clamp(10px,2vw,20px);align-items:baseline;border-top:1px solid var(--rule);padding-top:clamp(6px,1.2vh,10px)}
+  .months b{font-family:var(--serif);font-weight:700;font-size:clamp(18px,2.6vw,28px);letter-spacing:.04em}
+  .months span{font-size:clamp(13px,1.8vw,17px);line-height:1.65;color:var(--ink-soft)}
+
+  /* ---- flops ---- */
+  .flops{list-style:none;display:flex;flex-direction:column;gap:clamp(5px,1.3vh,12px)}
+  .flops li{display:grid;grid-template-columns:5.2em 1fr;gap:10px;align-items:baseline}
+  .flops b{font-family:var(--latin);font-size:clamp(13px,1.8vw,16px);letter-spacing:.02em;color:var(--red)}
+  .flops span{font-size:clamp(13px,1.8vw,16.5px);line-height:1.6;color:var(--ink-soft)}
+
+  /* ---- rules ---- */
+  .rules{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:clamp(4px,1.3vh,12px) clamp(14px,3vw,40px)}
+  .rules li{font-size:clamp(13.5px,1.9vw,18px);line-height:1.5;padding-left:1.35em;position:relative;color:var(--ink-soft)}
+  .rules li::before{content:"№";position:absolute;left:0;color:var(--red);font-family:var(--latin);font-size:.8em;top:.15em}
+
+  /* ---- ending ---- */
+  .quote-b{
+    font-family:var(--serif);font-weight:700;font-size:clamp(18px,2.9vw,34px);line-height:1.6;letter-spacing:.02em;
+    border-left:4px solid #d98555;padding-left:clamp(12px,2vw,20px);max-width:30em;
+  }
+  .end-big{font-family:var(--serif);font-weight:700;font-size:clamp(34px,6.6vw,80px);letter-spacing:.05em;margin-top:clamp(4px,1.5vh,14px)}
+  .end-foot{font-size:11px;letter-spacing:.05em;color:rgba(236,225,200,.5);line-height:1.7;margin-top:auto;padding-top:12px;border-top:1px solid rgba(236,225,200,.2)}
+  .dark .stage{overflow-y:auto}
+  .endstage{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+
+  /* ---- fixed controls ---- */
+  .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:30;background:rgba(27,24,20,.08)}
+  .progress i{display:block;height:100%;width:0;background:var(--red);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+  .pager{
+    position:fixed;left:50%;bottom:clamp(10px,2.4vh,22px);transform:translateX(-50%);z-index:30;
+    display:flex;align-items:center;gap:clamp(8px,1.6vw,16px);
+    padding:6px 10px;background:rgba(236,225,200,.9);border:1px solid var(--rule);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  }
+  .slide.dark ~ .pager,
+  body.on-dark .pager{background:#18140f;border-color:rgba(236,225,200,.25)}
+  .pbtn{
+    appearance:none;border:1px solid var(--ink);background:transparent;color:var(--ink);
+    width:44px;height:44px;font-size:19px;line-height:1;cursor:pointer;font-family:var(--latin);
+    transition:background .15s ease,color .15s ease,transform .1s ease;
+  }
+  .pbtn:hover{background:var(--ink);color:var(--paper)}
+  .pbtn:active{transform:scale(.94)}
+  .pbtn:disabled{opacity:.28;pointer-events:none}
+  .pnum{font-family:var(--latin);font-size:14px;letter-spacing:.12em;min-width:5.4em;text-align:center;font-variant-numeric:tabular-nums}
+  .pnum b{font-size:17px}
+  .pnum .tot{color:var(--ink-faint)}
+  body.on-dark .pager .pnum{color:var(--paper)}
+  body.on-dark .pager .pnum .tot{color:rgba(236,225,200,.5)}
+  body.on-dark .pager .pbtn{border-color:rgba(236,225,200,.6);color:var(--paper)}
+  body.on-dark .pager .pbtn:hover{background:var(--paper);color:#18140f}
+  .hint{position:fixed;right:clamp(12px,2.5vw,28px);bottom:clamp(16px,3vh,28px);z-index:29;font-size:11px;letter-spacing:.1em;color:var(--ink-faint);pointer-events:none}
+  body.on-dark .hint{display:none}
+
+  @media (max-width:640px){
+    .rules{grid-template-columns:1fr}
+    .stamp{bottom:70px;right:var(--pad);font-size:11px;padding:5px 8px}
+    .hint{display:none}
+    .cover-title .word2{letter-spacing:.005em}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .slide,.slide.active{transition:none;transform:none;opacity:1;visibility:hidden}
+    .slide.active{visibility:visible}
+    .wordbars .bar i,.hbcol .track i,.monthbars i{transition:none}
+    .btn-start,.pbtn{transition:none}
+  }
+  @media (max-height:820px){
+    .toplist li{padding:5px 0}
+    .toplist .rank{font-size:clamp(24px,4vw,42px)}
+    .toplist .item b{font-size:clamp(17px,2.4vw,26px)}
+    .toplist .item p{font-size:clamp(11px,1.5vw,14px)}
+  }
+  @media (max-height:560px) and (orientation:landscape){
+    .sheet{padding-top:10px;padding-bottom:58px}
+    .stage{gap:6px;padding:6px 0}
+    .headline{font-size:clamp(28px,5vw,44px)}
+  }
+</style>
+</head>
+<body>
+
+<main id="deck">
+
+  <!-- 01 封面 -->
+  <section class="slide" id="s1">
+    <div class="sheet">
+      <div class="run"><span>2026 · WRAPPED</span><span class="r-chap">年度特刊 · VOL. 01</span></div>
+      <div class="stage cover-stage">
+        <p class="kicker">2026 年度特刊 · 一人一份</p>
+        <h1 class="cover-title">
+          <span class="word">2026</span>
+          <span class="word2">WRAPPED</span>
+        </h1>
+        <p class="cover-sub">我和 Claude 的这一年</p>
+        <p class="cover-date">2026.05.03 — 12.26 · 共 238 天</p>
+        <div><button class="btn-start" id="btnStart" type="button">开始翻页 <span aria-hidden="true">→</span></button></div>
+      </div>
+      <div class="stamp" aria-hidden="true">年度特刊<br>12.26 已阅</div>
+    </div>
+  </section>
+
+  <!-- 02 起点 -->
+  <section class="slide" id="s2">
+    <div class="sheet">
+      <div class="run"><span>2026 · WRAPPED</span><span class="r-chap">第一章 · 起点</span></div>
+      <div class="stage">
+        <p class="kicker">2026 年 5 月 3 日 · 第一课</p>
+        <h2 class="headline">从零开始。</h2>
+        <p class="lede">那天你刚开始学 Claude Code。<br>你给自己定的第一个目标，是一个「扫码支付后自动记账」的 App。</p>
+        <ul class="ticks">
+          <li>三阶段 18 课 · 全部通关</li>
+          <li>Harness Engineering · L12 结业</li>
+          <li>记账 App · 上线</li>
+        </ul>
+        <p class="tiny">2026-05-03 是你学习记录里的第一天。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 年度总账 -->
+  <section class="slide" id="s3">
+    <div class="sheet">
+      <div class="run"><span>2026 · WRAPPED</span><span class="r-chap">第二章 · 总账</span></div>
+      <div class="stage">
+        <p class="kicker">年度总账</p>
+        <h2 class="headline">这一年，都记在这儿了</h2>
+        <div class="stats2">
+          <div class="stat"><span class="line"><b class="num" data-count="238">238</b><span class="unit">天</span></span><small>5.3 → 12.26，一天一天数</small></div>
+          <div class="stat"><span class="line"><b class="num" data-count="185">185</b><span class="unit">条记忆</span></span><small>共 403,028 字</small></div>
+          <div class="stat"><span class="line"><b class="num" data-count="66">66</b><span class="unit">天活跃</span></span><small>有记录的 75 天里</small></div>
+          <div class="stat"><span class="line"><b class="num" data-count="70">70</b><span class="unit">个会话</span></span><small>10.13 起有记录</small></div>
+        </div>
+        <p class="tiny">记忆档案 185 条（403,028 字，2026.05—12）；活跃日与会话统计自 2026-10-13 起的会话记录。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 问答 -->
+  <section class="slide" id="s4">
+    <div class="sheet">
+      <div class="run"><span>2026 · WRAPPED</span><span class="r-chap">第二章 · 总账</span></div>
+      <div class="stage">
+        <p class="kicker">你来问，我来答</p>
+        <h2 class="headline"><span class="num" data-count="2030">2,030</span> 个问题</h2>
+        <div class="stats2">
+          <div class="stat"><span class="line"><b class="num" data-count="11485">11,485</b><span class="unit">条回答</span></span><small>你问 1 句，我平均回 5.7 句</small></div>
+          <div class="stat"><span class="line"><b class="num" data-count="13">13</b><span class="unit">天连上线</span></span><small>最长连续，到 11 月 14 日</small></div>
+        </div>
+        <p class="lede">你问得最多的一句是 <b>「为什么」</b> —— 156 次。</p>
+        <p class="tiny">会话记录：2026-10-13 至 12-26，共 70 个会话、11,485 条回复。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 口头禅 -->
+  <section class="slide" id="s5">
+    <div class="sheet">
+      <div class="run"><span>2026 · WRAPPED</span><span class="r-chap">第三章 · 你的口头禅</span></div>
+      <div class="stage">
+        <p class="kicker">年度口头禅</p>
+        <h2 class="headline">你最常打的词</h2>
+        <ol class="wordbars">
+          <li><span class="w">可以</span><span class="bar"><i style="--v:1;--d:.05s"></i></span><span class="c">700</span></li>
+          <li><span class="w">确认</span><span class="bar"><i style="--v:.434;--d:.12s"></i></span><span class="c">304</span></li>
+          <li><span class="w">验收</span><span class="bar"><i style="--v:.354;--d:.19s"></i></span><span class="c">248</span></li>
+          <li><span class="w">落表</span><span class="bar"><i style="--v:.324;--d:.26s"></i></span><span class="c">227</span></li>
+          <li><span class="w">结论</span><span class="bar"><i style="--v:.297;--d:.33s"></i></span><span class="c">208</span></li>
+          <li><span class="w">为什么</span><span class="bar"><i style="--v:.223;--d:.4s"></i></span><span class="c">156</span></li>
+        </ol>
+        <p class="sidelist">存档 107 · 落盘 81 · 不行 73 · 帮我 61 · 先答 51 · 不对 43 · 铁律 42 · 写死 35</p>
+        <p class="lede">「可以」—— 你一共点了 <b>700</b> 次头。</p>
+        <p class="tiny">词频粗计：2026-10-13 起你的提问文本，按出现次数统计。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 作息 -->
+  <section class="slide" id="s6">
+    <div class="sheet">
+      <div class="run"><span>2026 · WRAPPED</span><span class="r-chap">第三章 · 你的作息</span></div>
+      <div class="stage">
+        <p class="kicker">你的黄金时段</p>
+        <h2 class="headline"><span class="num">20:00</span></h2>
+        <div class="hourchart" role="img" aria-label="一天各小时回复条数：20 点最高，1537 条">
+          <div class="hbcol"><div class="track"><i style="--h:17.8%;--d:.02s"></i></div><em>10</em></div>
+          <div class="hbcol"><div class="track"><i style="--h:36.9%;--d:.05s"></i></div><em>11</em></div>
+          <div class="hbcol"><div class="track"><i style="--h:18.3%;--d:.08s"></i></div><em>12</em></div>
+          <div class="hbcol"><div class="track"><i style="--h:14.6%;--d:.11s"></i></div><em>13</em></div>
+          <div class="hbcol"><div class="track"><i style="--h:35.2%;--d:.14s"></i></div><em>14</em></div>
+          <div class="hbcol"><div class="track"><i style="--h:74.9%;--d:.17s"></i></div><em>15</em></div>
+          <div class="hbcol"><div class="track"><i style="--h:72.5%;--d:.2s"></i></div><em>16</em></div>
+          <div class="hbcol"><div class="track"><i style="--h:50.6%;--d:.23s"></i></div><em>17</em></div>
+          <div class="hbcol"><div class="track"><i style="--h:57.7%;--d:.26s"></i></div><em>18</em></div>
+          <div class="hbcol"><div class="track"><i style="--h:77.7%;--d:.29s"></i></div><em>19</em></div>
+          <div class="hbcol top"><div class="track"><i style="--h:100%;--d:.32s"></i></div><em>20</em></div>
+          <div class="hbcol"><div class="track"><i style="--h:73%;--d:.35s"></i></div><em>21</em></div>
+          <div class="hbcol"><div class="track"><i style="--h:65.3%;--d:.38s"></i></div><em>22</em></div>
+          <div class="hbcol"><div class="track"><i style="--h:38.5%;--d:.41s"></i></div><em>23</em></div>
+        </div>
+        <div class="facts">
+          <div><b>周一</b>一周里最常来的一天</div>
+          <div><b>11.28</b>最拼的一天 · 724 条 · 淮海 3D 沙盘一天连改四版</div>
+          <div><b>12.14</b>第二拼 · 516 条 · 归园记 HR 试玩版一天连发九批</div>
+        </div>
+        <p class="tiny">条 = 我的回复消息数；2026-10-13 至 12-26 记录，柱高按 20 点 = 1,537 条归一。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 tokens -->
+  <section class="slide" id="s7">
+    <div class="sheet">
+      <div class="run"><span>2026 · WRAPPED</span><span class="r-chap">第三章 · 用量</span></div>
+      <div class="stage">
+        <p class="kicker">年度用量</p>
+        <h2 class="headline"><span class="num">41.8 亿</span> tokens</h2>
+        <p class="lede">其中 <b>93.5%</b> 是缓存读，输出 <b>1,360 万</b> tokens。</p>
+        <div class="monthbars">
+          <div><span>10 月</span><i style="--v:22;--d:.05s"></i><b>0.47 亿</b></div>
+          <div><span>11 月</span><i style="--v:72;--d:.15s"></i><b>1.55 亿</b></div>
+          <div><span>12 月</span><i style="--v:100;--d:.25s"></i><b>2.16 亿</b></div>
+        </div>
+        <p class="tools">工具榜 &nbsp;Bash 1,028 · Edit 483 · Read 243 · SendUserFile 117 · Write 102</p>
+        <p class="lede">今年我朝你的屏幕上，发过 <b>117</b> 次文件。</p>
+        <p class="tiny">仅计 2026-10-13 至 12-26 的 Claude Code 会话记录（10 月为 13 日起的部分月份）。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 TOP5 -->
+  <section class="slide dark" id="s8">
+    <div class="sheet">
+      <div class="run"><span>2026 · WRAPPED</span><span class="r-chap">第四章 · 年度榜</span></div>
+      <div class="stage">
+        <p class="kicker">年度项目榜</p>
+        <h2 class="headline">TOP 5</h2>
+        <ol class="toplist">
+          <li><span class="rank">1</span><div class="item"><b>归园记</b><p>数值课 → 29 张表 → Godot 像素版 → 114 MB APK</p></div></li>
+          <li><span class="rank">2</span><div class="item"><b>桃源深处有人家 · 数值逆向</b><p>21 张截图起家 → 205 单 → 1,068 张 Lua 表</p></div></li>
+          <li><span class="rank">3</span><div class="item"><b>淮海战役 · 3D 沙盘</b><p>66 天时间轴 · 真实地形 · 上线 GitHub Pages</p></div></li>
+          <li><span class="rank">4</span><div class="item"><b>隋末《陈咸线》</b><p>200 万字目标 · 已交 26 章</p></div></li>
+          <li><span class="rank">5</span><div class="item"><b>数值策划 · 套卷</b><p>10 套 · 最高 92 分</p></div></li>
+        </ol>
+        <p class="tiny">排名依据：聊天热度 + 产出量。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 归园记 -->
+  <section class="slide" id="s9">
+    <div class="sheet">
+      <div class="run"><span>2026 · WRAPPED</span><span class="r-chap">第四章 · 年度第 1 名</span></div>
+      <div class="stage">
+        <p class="kicker">年度第 1 名</p>
+        <h2 class="headline">归园记</h2>
+        <p class="lede">31 天，把一门数值课上成了一款能装进手机的游戏。</p>
+        <div class="stats3">
+          <div><b>29</b><span>张数值表</span></div>
+          <div><b>15</b><span>套测试全绿</span></div>
+          <div><b>9</b><span>批同天连发 · 12.14</span></div>
+        </div>
+        <p class="quote">「先不慌落表。」—— 学员语录</p>
+        <p class="tiny">10.19 开课 → 11.19 结课 → Godot 4 像素版 → 12.14 HR 试玩版（APK 114 MB）。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 年度副刊 -->
+  <section class="slide" id="s10">
+    <div class="sheet">
+      <div class="run"><span>2026 · WRAPPED</span><span class="r-chap">第五章 · 年度副刊</span></div>
+      <div class="stage">
+        <p class="kicker">年度副刊</p>
+        <h2 class="headline">还有一整个副刊</h2>
+        <dl class="groups">
+          <div><dt>美 术</dt><dd>水浒 108 将（上美影）· 万灵长安 · 垂云锻天 · 霜蚀带 · 13 套风格世界 · 国风场景复刻</dd></div>
+          <div><dt>视 频</dt><dd>《飞高峰》· 《春闺雨》· Hell Grind 方法论 · hyperframes</dd></div>
+          <div><dt>游 戏</dt><dd>《一念》双人博弈 · 《不要早恋》校园养成</dd></div>
+          <div><dt>作品集</dt><dd>数值策划作品集 · 内容运营作品集 · 运营中控 8 工作台</dd></div>
+          <div><dt>自动化</dt><dd>数值日拆（每天 08:10）· 每日情报简报 · GitHub 日报 · 抖音收藏 1,287 条归类</dd></div>
+          <div><dt>其 他</dt><dd>谣言城 · C 盘救回 96 GB · IndexTTS2 语音克隆</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 上线清单 -->
+  <section class="slide" id="s11">
+    <div class="sheet">
+      <div class="run"><span>2026 · WRAPPED</span><span class="r-chap">第五章 · 上线清单</span></div>
+      <div class="stage">
+        <p class="kicker">上线清单</p>
+        <h2 class="headline"><span class="num">10</span> 个仓库 · <span class="num">8</span> 个站</h2>
+        <p class="lede">今年你在 GitHub 上新建了 10 个自己的仓库，8 个站点挂上了 GitHub Pages。</p>
+        <ul class="chips">
+          <li>记账 App</li>
+          <li>一念 · 双人博弈</li>
+          <li>淮海 3D 沙盘</li>
+          <li>数值策划作品集</li>
+          <li>内容运营作品集</li>
+          <li>游戏运营中控</li>
+          <li>数值日拆</li>
+        </ul>
+        <p class="tiny">另有一个 Streamlit 应用（社区运营复盘台）在线。仓库数不含 fork。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 日历 上 -->
+  <section class="slide" id="s12">
+    <div class="sheet">
+      <div class="run"><span>2026 · WRAPPED</span><span class="r-chap">第六章 · 年度日历（上）</span></div>
+      <div class="stage">
+        <p class="kicker">年度日历 · 上</p>
+        <h2 class="headline">春夏</h2>
+        <ol class="months">
+          <li><b>5 月</b><span>18 课通关 · /research 开源 · Harness L12 结业</span></li>
+          <li><b>6 月</b><span>AIGC 路线起步 · 《飞高峰》方法论 · IndexTTS2 语音克隆</span></li>
+          <li><b>7 月</b><span>世界观井喷：水浒 108 将 · 万灵长安 · 云上仙宫 · 暖层</span></li>
+          <li><b>8 月</b><span>13 套美术风格 · 《一念》上线 · 陈咸线开写</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 日历 下 -->
+  <section class="slide" id="s13">
+    <div class="sheet">
+      <div class="run"><span>2026 · WRAPPED</span><span class="r-chap">第六章 · 年度日历（下）</span></div>
+      <div class="stage">
+        <p class="kicker">年度日历 · 下</p>
+        <h2 class="headline">秋冬</h2>
+        <ol class="months">
+          <li><b>9 月</b><span>每日一卷开考 · 陈咸线 16–26 章定稿 · Office 2021 装好</span></li>
+          <li><b>10 月</b><span>桃源数值逆向开始 · 归园记 GDD 自查 · 防失忆防线上线</span></li>
+          <li><b>11 月</b><span>归园记 31 天结课 → Godot · 淮海 3D 沙盘上线</span></li>
+          <li><b>12 月</b><span>HR 试玩版 9 批 · 两个作品集上线 · 数值日拆上线</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 翻车榜 -->
+  <section class="slide" id="s14">
+    <div class="sheet">
+      <div class="run"><span>2026 · WRAPPED</span><span class="r-chap">第七章 · 翻车榜</span></div>
+      <div class="stage">
+        <p class="kicker">年度翻车榜</p>
+        <h2 class="headline">翻过的车</h2>
+        <ol class="flops">
+          <li><b>6.04</b><span>一个 hook 让 Claude Code 转了 26 分钟 → 花 20 元去别处救急</span></li>
+          <li><b>11–12 月</b><span>插件市场 temp 目录吃掉 61 GB → 清出 96 GB</span></li>
+          <li><b>12.01</b><span>删了两行，55 级表只剩 53 级 → 序列表一行不删</span></li>
+          <li><b>12.05</b><span>点了一下星标，收藏反倒没了 → 只走批量管理</span></li>
+          <li><b>12.15</b><span>重生成第 4 套卷，把作答清空了 → 覆盖前先备份</span></li>
+        </ol>
+        <p class="lede">每次翻车，都换来一条写死的铁律。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 铁律 -->
+  <section class="slide" id="s15">
+    <div class="sheet">
+      <div class="run"><span>2026 · WRAPPED</span><span class="r-chap">第八章 · 你定的规矩</span></div>
+      <div class="stage">
+        <p class="kicker">你定的规矩</p>
+        <h2 class="headline"><span class="num" data-count="84">84</span> 条铁律</h2>
+        <ul class="rules">
+          <li>先答结论，再解释</li>
+          <li>引用问题原文再回答</li>
+          <li>动手前先问，先抛全部问题</li>
+          <li>说人话，不要黑话和英文</li>
+          <li>分工不代做，你的活你自己干</li>
+          <li>同一件事说 2–3 次 → 写死</li>
+          <li>每轮先自己核对时间与状态</li>
+          <li>删句先问，落盘先确认</li>
+        </ul>
+        <p class="tiny">84 条反馈记忆，一条一条写进了我的规矩里。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16 结尾 -->
+  <section class="slide dark" id="s16">
+    <div class="sheet">
+      <div class="run"><span>2026 · WRAPPED</span><span class="r-chap">终章 · 2027 见</span></div>
+      <div class="stage">
+        <p class="kicker">2026 年的最后一句提问</p>
+        <blockquote class="quote-b">「2026 年马上就要过完了，你可以读我所有的记忆，总结一下我和你的 2026 年吧。」</blockquote>
+        <p class="lede">于是我读完了 185 条记忆、403,028 字，扫过 70 个会话、41.8 亿 tokens，写了这一页。</p>
+        <p class="end-big">2027，接着问。</p>
+      </div>
+      <div class="endstage">
+        <p class="end-foot">数据：185 条记忆（2026.05—12）＋ Claude Code 会话记录（2026.10.13—12.26）｜ 制作：Claude · 2026.12.26</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+<div class="hint">← → 翻页 · 也可滑动</div>
+<footer class="pager">
+  <button class="pbtn" id="prevBtn" type="button" aria-label="上一页">←</button>
+  <div class="pnum"><b id="pnum">01</b> / <span class="tot" id="ptot">16</span></div>
+  <button class="pbtn" id="nextBtn" type="button" aria-label="下一页">→</button>
+</footer>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var cur = 0;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var pnum = document.getElementById('pnum');
+  var ptot = document.getElementById('ptot');
+  var bar = document.getElementById('progressBar');
+  ptot.textContent = String(total).padStart(2,'0');
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+
+  function fmt(v){
+    return Math.round(v).toLocaleString('en-US');
+  }
+
+  function animateNums(slide){
+    var els = slide.querySelectorAll('[data-count]');
+    els.forEach(function(el){
+      var target = parseFloat(el.getAttribute('data-count'));
+      if (reduce) { el.textContent = fmt(target); return; }
+      var t0 = null, dur = 900;
+      function step(ts){
+        if (!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / dur);
+        var e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(target * e);
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = fmt(target);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  function go(n, dir){
+    n = Math.max(0, Math.min(total - 1, n));
+    if (n === cur && slides[cur].classList.contains('active')) return;
+    var old = slides[cur];
+    if (old && old !== slides[n]) {
+      old.classList.remove('active');
+      old.classList.toggle('up', dir >= 0);
+    }
+    cur = n;
+    var s = slides[cur];
+    s.classList.remove('up');
+    s.classList.add('active');
+    document.body.classList.toggle('on-dark', s.classList.contains('dark'));
+    s.setAttribute('aria-current', 'true');
+    slides.forEach(function(x, i){ if (i !== cur) x.removeAttribute('aria-current'); });
+    pnum.textContent = pad(cur + 1);
+    bar.style.width = (cur === 0 ? 2 : (cur / (total - 1)) * 100) + '%';
+    prevBtn.disabled = cur === 0;
+    nextBtn.disabled = cur === total - 1;
+    animateNums(s);
+    var st = s.querySelector('.stage');
+    if (st) st.scrollTop = 0;
+  }
+
+  prevBtn.addEventListener('click', function(){ go(cur - 1, -1); });
+  nextBtn.addEventListener('click', function(){ go(cur + 1, 1); });
+  var btnStart = document.getElementById('btnStart');
+  if (btnStart) btnStart.addEventListener('click', function(){ go(1, 1); });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+      e.preventDefault(); go(cur + 1, 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+      e.preventDefault(); go(cur - 1, -1);
+    } else if (e.key === 'Home') { e.preventDefault(); go(0, -1); }
+    else if (e.key === 'End') { e.preventDefault(); go(total - 1, 1); }
+  });
+
+  /* touch swipe */
+  var tx = 0, ty = 0, tt = 0;
+  document.addEventListener('touchstart', function(e){
+    var t = e.changedTouches[0]; tx = t.clientX; ty = t.clientY; tt = Date.now();
+  }, {passive: true});
+  document.addEventListener('touchend', function(e){
+    var t = e.changedTouches[0];
+    var dx = t.clientX - tx, dy = t.clientY - ty;
+    var dt = Date.now() - tt;
+    if (dt > 800) return;
+    if (Math.abs(dy) > 48 && Math.abs(dy) > Math.abs(dx)) {
+      go(cur + (dy < 0 ? 1 : -1), dy < 0 ? 1 : -1);
+    } else if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy)) {
+      go(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    }
+  }, {passive: true});
+
+  /* mouse wheel (desktop), debounced; let tall slides scroll first */
+  var lastNav = 0, acc = 0, accT = 0;
+  document.addEventListener('wheel', function(e){
+    var st = slides[cur].querySelector('.stage');
+    var scrollable = st && st.scrollHeight > st.clientHeight + 4;
+    if (scrollable) {
+      var atTop = st.scrollTop <= 0, atBot = st.scrollTop + st.clientHeight >= st.scrollHeight - 2;
+      if (!((e.deltaY < 0 && atTop) || (e.deltaY > 0 && atBot))) return;
+    }
+    var now = Date.now();
+    if (now - accT > 260) acc = 0;
+    accT = now;
+    acc += e.deltaY;
+    if (Math.abs(acc) > 60 && now - lastNav > 650) {
+      lastNav = now; acc = 0;
+      go(cur + (e.deltaY > 0 ? 1 : -1), e.deltaY > 0 ? 1 : -1);
+    }
+  }, {passive: true});
+
+  /* init */
+  slides[0].classList.add('active');
+  slides[0].setAttribute('aria-current', 'true');
+  prevBtn.disabled = true;
+  bar.style.width = '2%';
+  animateNums(slides[0]);
+  var hidden = slides.slice(1);
+  hidden.forEach(function(s){ s.setAttribute('aria-hidden', 'true'); });
+  var mo = new MutationObserver(function(){
+    slides.forEach(function(s){
+      if (s.classList.contains('active')) s.removeAttribute('aria-hidden');
+      else s.setAttribute('aria-hidden', 'true');
+    });
+  });
+  slides.forEach(function(s){ mo.observe(s, {attributes: true, attributeFilter: ['class']}); });
+})();
+</script>
+</body>
+</html>
