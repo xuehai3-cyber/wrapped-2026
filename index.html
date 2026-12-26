@@ -216,6 +216,19 @@
   .rules li{font-size:clamp(13.5px,1.9vw,18px);line-height:1.5;padding-left:1.35em;position:relative;color:var(--ink-soft)}
   .rules li::before{content:"№";position:absolute;left:0;color:var(--red);font-family:var(--latin);font-size:.8em;top:.15em}
 
+  /* ---- gallery plates ---- */
+  .plate-stage{align-items:center;justify-content:center}
+  .plate-fig{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.8vh,16px);width:100%;min-height:0}
+  .plate-frame{border:1px solid var(--rule-hard);outline:1px solid var(--rule);outline-offset:3px;background:var(--paper-hi);padding:clamp(4px,.7vw,8px);box-shadow:0 12px 28px rgba(45,28,8,.2);display:flex;justify-content:center;align-items:center;max-width:100%;min-height:0}
+  .plate-frame img{display:block;object-fit:contain}
+  .plate-portrait .plate-frame img{height:min(60vh,560px);width:auto;max-width:100%}
+  .plate-wide .plate-frame{width:min(100%,876px)}
+  .plate-wide .plate-frame img{width:100%;height:auto;max-height:min(56vh,520px)}
+  .plate-cap{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+  .plate-no{font-family:var(--latin);font-size:11px;letter-spacing:.24em;color:var(--red);font-weight:700}
+  .plate-t{font-family:var(--serif);font-weight:700;font-size:clamp(16px,2.3vw,24px);letter-spacing:.06em}
+  .plate-m{font-size:11px;letter-spacing:.08em;color:var(--ink-faint)}
+
   /* ---- ending ---- */
   .quote-b{
     font-family:var(--serif);font-weight:700;font-size:clamp(18px,2.9vw,34px);line-height:1.6;letter-spacing:.02em;
@@ -268,7 +281,8 @@
     .btn-start,.pbtn{transition:none}
   }
   @media (max-height:820px){
-    .toplist li{padding:5px 0}
+    .stage{gap:clamp(6px,1.6vh,14px)}
+    .toplist li{padding:3px 0}
     .toplist .rank{font-size:clamp(24px,4vw,42px)}
     .toplist .item b{font-size:clamp(17px,2.4vw,26px)}
     .toplist .item p{font-size:clamp(11px,1.5vw,14px)}
@@ -464,6 +478,125 @@
         </div>
         <p class="quote">「先不慌落表。」—— 学员语录</p>
         <p class="tiny">10.19 开课 → 11.19 结课 → Godot 4 像素版 → 12.14 HR 试玩版（APK 114 MB）。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 画册 01 武松打虎 -->
+  <section class="slide plate plate-portrait" id="p1">
+    <div class="sheet">
+      <div class="run"><span>2026 · WRAPPED</span><span class="r-chap">年度画册 · 01 / 07</span></div>
+      <div class="stage plate-stage">
+        <figure class="plate-fig">
+          <div class="plate-frame"><img src="images/shuihu-wusong.jpg" alt="《水浒 108 将》武松打虎 · 上美影风格 Midjourney 生图" loading="lazy"></div>
+          <figcaption class="plate-cap">
+            <span class="plate-no">图版 01 · 水浒 108 将</span>
+            <span class="plate-t">武松打虎</span>
+            <span class="plate-m">2026 年 7 月 · 上美影风格 · Midjourney</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 画册 02 林冲 -->
+  <section class="slide plate plate-portrait" id="p2">
+    <div class="sheet">
+      <div class="run"><span>2026 · WRAPPED</span><span class="r-chap">年度画册 · 02 / 07</span></div>
+      <div class="stage plate-stage">
+        <figure class="plate-fig">
+          <div class="plate-frame"><img src="images/shuihu-linchong.jpg" alt="《水浒 108 将》林冲 · 上美影风格 Midjourney 生图" loading="lazy"></div>
+          <figcaption class="plate-cap">
+            <span class="plate-no">图版 02 · 水浒 108 将</span>
+            <span class="plate-t">林冲</span>
+            <span class="plate-m">2026 年 7 月 · 上美影风格 · Midjourney</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 画册 03 万灵长安 -->
+  <section class="slide plate plate-wide" id="p3">
+    <div class="sheet">
+      <div class="run"><span>2026 · WRAPPED</span><span class="r-chap">年度画册 · 03 / 07</span></div>
+      <div class="stage plate-stage">
+        <figure class="plate-fig">
+          <div class="plate-frame"><img src="images/wanling-changan.jpg" alt="《万灵长安》盛唐夜景 · Midjourney 生图" loading="lazy"></div>
+          <figcaption class="plate-cap">
+            <span class="plate-no">图版 03 · 万灵长安</span>
+            <span class="plate-t">盛唐夜市</span>
+            <span class="plate-m">2026 年 7 月 20 日 · Midjourney</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 画册 04 云上仙宫 -->
+  <section class="slide plate plate-wide" id="p4">
+    <div class="sheet">
+      <div class="run"><span>2026 · WRAPPED</span><span class="r-chap">年度画册 · 04 / 07</span></div>
+      <div class="stage plate-stage">
+        <figure class="plate-fig">
+          <div class="plate-frame"><img src="images/yunshang-xiangong.jpg" alt="《云上仙宫》东方仙侠 CG 世界观 · Midjourney 生图" loading="lazy"></div>
+          <figcaption class="plate-cap">
+            <span class="plate-no">图版 04 · 云上仙宫</span>
+            <span class="plate-t">云上仙宫</span>
+            <span class="plate-m">2026 年 7 月 18 日 · Midjourney</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 画册 05 暖层 -->
+  <section class="slide plate plate-portrait" id="p5">
+    <div class="sheet">
+      <div class="run"><span>2026 · WRAPPED</span><span class="r-chap">年度画册 · 05 / 07</span></div>
+      <div class="stage plate-stage">
+        <figure class="plate-fig">
+          <div class="plate-frame"><img src="images/nuanceng.jpg" alt="《暖层》复古未来垂直城市 · Midjourney 生图" loading="lazy"></div>
+          <figcaption class="plate-cap">
+            <span class="plate-no">图版 05 · 暖层</span>
+            <span class="plate-t">暖层</span>
+            <span class="plate-m">2026 年 7 月 17 日 · Midjourney</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 画册 06 万化玄机 -->
+  <section class="slide plate plate-wide" id="p6">
+    <div class="sheet">
+      <div class="run"><span>2026 · WRAPPED</span><span class="r-chap">年度画册 · 06 / 07</span></div>
+      <div class="stage plate-stage">
+        <figure class="plate-fig">
+          <div class="plate-frame"><img src="images/wanhua-xuanji.jpg" alt="《万化玄机》蒸汽机械修仙浮空道观 · Midjourney 生图" loading="lazy"></div>
+          <figcaption class="plate-cap">
+            <span class="plate-no">图版 06 · 万化玄机</span>
+            <span class="plate-t">浮空道观</span>
+            <span class="plate-m">2026 年 8 月 9 日 · Midjourney</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 画册 07 赤色残阳 -->
+  <section class="slide plate plate-wide" id="p7">
+    <div class="sheet">
+      <div class="run"><span>2026 · WRAPPED</span><span class="r-chap">年度画册 · 07 / 07</span></div>
+      <div class="stage plate-stage">
+        <figure class="plate-fig">
+          <div class="plate-frame"><img src="images/chise-canyang.jpg" alt="《赤色残阳》苏联未来巨构 · Midjourney 生图" loading="lazy"></div>
+          <figcaption class="plate-cap">
+            <span class="plate-no">图版 07 · 赤色残阳</span>
+            <span class="plate-t">红色广场</span>
+            <span class="plate-m">2026 年 8 月 21 日 · Midjourney</span>
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
