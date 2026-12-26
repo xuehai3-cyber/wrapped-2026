@@ -27,7 +27,7 @@
     --pad:clamp(18px,4.5vw,56px);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%;overflow:hidden;background:var(--paper)}
+  html,body{height:100%;overflow:hidden;background:var(--paper);overscroll-behavior:none}
   body{
     font-family:var(--sans);
     color:var(--ink);
@@ -823,6 +823,12 @@
   document.addEventListener('touchstart', function(e){
     var t = e.changedTouches[0]; tx = t.clientX; ty = t.clientY; tt = Date.now();
   }, {passive: true});
+  /* 当前页内容没溢出时，拦掉浏览器的下拉刷新/橡皮筋，否则微信里反向滑动会吞掉 touchend */
+  document.addEventListener('touchmove', function(e){
+    var st = slides[cur].querySelector('.stage');
+    var scrollable = st && st.scrollHeight > st.clientHeight + 4;
+    if (!scrollable && e.cancelable) e.preventDefault();
+  }, {passive: false});
   document.addEventListener('touchend', function(e){
     var t = e.changedTouches[0];
     var dx = t.clientX - tx, dy = t.clientY - ty;
